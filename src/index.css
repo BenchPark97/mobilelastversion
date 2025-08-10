@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans:'Pretendard Variable','Inter','Noto Sans KR',system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial,'Apple SD Gothic Neo','Noto Sans','Malgun Gothic','맑은 고딕',sans-serif;
+}
+html, body { font-family: var(--font-sans); }
+html { scroll-behavior: smooth; }
+::selection { background: rgba(59,130,246,.18); }
+
+@media print {
+  .sticky, nav, footer { display: none !important; }
+  main { padding: 0 !important; }
+  .border { border-color: #e5e7eb !important; }
+  a[href]:after { content: " (" attr(href) ")"; font-size: 11px; color: #64748b; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+}
+
+/* iOS safe-area support for sticky header */
+@supports (padding: max(0px)) {
+  .sticky { padding-top: max(env(safe-area-inset-top), 0px); }
+}
+
+/* Dark mode base */
+:root { color-scheme: light dark; }
+.dark { color-scheme: dark; }
+.dark body { background: #0b1220; color: #e5e7eb; }
+.dark .border { border-color: rgba(255,255,255,.12) !important; }
+.dark .bg-white { background-color: rgba(17,24,39,.92) !important; }
+.dark .text-gray-600 { color: #94a3b8 !important; }
+.dark .text-gray-500 { color: #9aa7b2 !important; }
+.dark a { color: #93c5fd; }
+.dark .underline { text-decoration-color: rgba(147,197,253,.7) !important; }
+
+
+/* --- Dark mode text contrast pass --- */
+.dark h1, .dark h2, .dark h3 { color: #f8fafc !important; } /* near-white headings */
+.dark .text-slate-900, .dark .text-slate-800, .dark .text-slate-700,
+.dark .text-gray-800, .dark .text-gray-700 { color: #e5e7eb !important; } /* body text to light */
+.dark .text-gray-600, .dark .text-gray-500 { color: #cbd5e1 !important; } /* secondary text */
+.dark p, .dark li, .dark .text-[16px], .dark .text-[15px], .dark .text-[14px], .dark .text-[13px], .dark .text-[12px] { color: #e5e7eb !important; }
+.dark a { color: #93c5fd !important; } /* readable link blue */
+.dark .underline { text-decoration-color: rgba(147,197,253,.7) !important; }
+.dark .ring-slate-300 { --tw-ring-color: rgba(148,163,184,.5); } /* focus ring tone */
+.dark .text-sky-800 { color: #bae6fd !important; } /* route link label */
+
+
+/* --- Light mode baseline to avoid invisible text on mobile after toggling --- */
+:root:not(.dark) body { background:#ffffff; color:#0f172a; }
+:root:not(.dark) h1, :root:not(.dark) h2, :root:not(.dark) h3 { color:#0f172a; }
+:root:not(.dark) .text-gray-500 { color:#64748b !important; }
+:root:not(.dark) .text-gray-600 { color:#475569 !important; }
+:root:not(.dark) .text-slate-700 { color:#334155 !important; }
+:root:not(.dark) .text-slate-800 { color:#1f2937 !important; }
+:root:not(.dark) a { color:#1d4ed8; }
